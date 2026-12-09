@@ -56,6 +56,7 @@ const BRAND = {
 };
 
 const DIGITS = "arab";                  // numbers inside Arabic text: "arab" = ٠١٢ · "latn" = 012
+const PREVIEW_NOTE = "نسخة تجريبية للإدارة. اللي تكتبه ما يوصل لأحد.";   // top bar; empty = hidden (remove when the real backend is connected)
 const SHOW_SLOT_MARKS = false;          // true = dashed box + «من عندك» tag around his content
 
 /* HIS content (pasted by him 2026-12-09). Words are his; only the digit is a token. */
@@ -183,6 +184,7 @@ bdi{unicode-bidi:isolate}
 /* ======================= TOP BAR ======================= */
 .top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto;padding:14px 16px}
 .top-logo{display:block;height:20px;width:auto}
+.preview-bar{padding:8px 16px;background:var(--c-butter);border-bottom:1.5px solid var(--c-green);font-size:14px;font-weight:800;line-height:1.5;text-align:center;text-wrap:balance}
 
 /* ======================= HERO ======================= */
 .hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;min-height:clamp(560px,88vh,820px);min-height:clamp(560px,88svh,820px);padding:40px 16px 400px;border-bottom:1.5px solid var(--c-green);background-color:var(--c-cream);background-image:linear-gradient(90deg,rgba(57,73,47,.07) 1px,transparent 1px),linear-gradient(rgba(57,73,47,.07) 1px,transparent 1px);background-size:44px 44px;background-position:center top}
@@ -567,6 +569,7 @@ html[dir="rtl"] .receipt-ref-copy{margin-right:auto}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 
+<p class="preview-bar" id="previewBar" hidden></p>
 <header class="top">
   <img class="top-logo" id="topLogo" src="assets/foodflood_logo_green.svg" alt="فود فلود" width="210" height="20">
   <a class="btn btn-small" href="#apply">قدّم</a>
@@ -843,7 +846,7 @@ html[dir="rtl"] .receipt-ref-copy{margin-right:auto}
     <div class="receipt" id="receipt" hidden tabindex="-1" aria-labelledby="receiptTitle">
       <div class="receipt-paper">
         <div class="receipt-head">
-          <p class="receipt-kicker">إيصال التقديم</p>
+          <p class="receipt-kicker">إيصال التقديم <span class="proto-tag">نسخة تجريبية</span></p>
           <img class="receipt-logo" src="assets/foodflood_logo_green.svg" alt="فود فلود" width="168" height="16">
         </div>
         <div class="receipt-top">
@@ -1049,6 +1052,7 @@ function fillStatic() {
   fileInput.accept = link ? "image/*,.heic,.heif,application/pdf,.pdf" : "image/*,.heic,.heif,video/*,.mov,.m4v,application/pdf,.pdf";
   $("#consentText").textContent = TEXT.consent;
   $("#fBrand").value = BRAND.id;
+  if (PREVIEW_NOTE) { const pb = $("#previewBar"); pb.textContent = PREVIEW_NOTE; pb.hidden = false; }
   $("#footYear").textContent = "© " + N(new Date().getFullYear()) + " فود فلود";
   $("#ringOf").textContent = "من " + N(3);
   // kinds stickers
